@@ -25,8 +25,11 @@ SECRET_KEY = 'django-insecure-$ofxernsyn=_fc5bk8j)i7pw3gutwimj2tci8hd83-05qqz0b0
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ["studymap-ps3t.onrender.com"]
-
+ALLOWED_HOSTS = [
+    "studymap-ps3t.onrender.com",
+    "127.0.0.1",
+    "localhost",
+]
 CSRF_TRUSTED_ORIGINS = ["https://studymap-ps3t.onrender.com"]
 # Application definition
 

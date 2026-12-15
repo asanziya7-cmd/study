@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>StudyMap - Ask Doubts</title>
+
+<style>
+
+/* General */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef5ff;
+    color: #293750;
+}
+
+/* Header */
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 12px #dce5f5;
+}
+
+header h2 {
+    color: #2879b9;
+    font-size: 26px;
+}
+
+header a {
+    text-decoration: none;
+    color: #2879b9;
+    font-weight: bold;
+}
+
+/* Hero */
+
+.hero {
+    text-align: center;
+    padding: 45px 15px;
+    background: linear-gradient(120deg, #c5ddff, #e5eaff);
+}
+
+.hero h1 {
+    color: #304d91;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #586984;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* Main */
+
+.container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Doubt Card */
+
+.doubt-card {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 5px 22px #d7e3f5;
+}
+
+.doubt-card h2 {
+    text-align: center;
+    color: #345b9c;
+    margin-bottom: 10px;
+    font-size: 27px;
+}
+
+.description {
+    text-align: center;
+    color: #8290a4;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+/* Form */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    color: #344e76;
+    margin-bottom: 10px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cfdbef;
+    border-radius: 9px;
+    outline: none;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    background: #f9fbff;
+    color: #344e76;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #478bd0;
+    box-shadow: 0 0 5px #b5d6ff;
+}
+
+textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+/* Buttons */
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(120deg, #398bd0, #6555b5);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #304d91;
+    transform: translateY(-2px);
+}
+
+/* Confirmation */
+
+.success {
+    display: none;
+    background: #e5f8ed;
+    color: #207447;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 20px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.note {
+    text-align: center;
+    color: #8995a8;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+/* Footer */
+
+footer {
+    background: white;
+    text-align: center;
+    padding: 25px;
+    color: #8290a4;
+    margin-top: 50px;
+}
+
+/* Responsive */
+
+@media(max-width: 550px) {
+
+    .doubt-card {
+        padding: 23px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+
+<header>
+
+    <h2>💡 StudyMap</h2>
+
+    <a href="/homepage/">Home</a>
+
+</header>
+
+
+<!-- Hero Section -->
+
+<section class="hero">
+
+    <h1>Ask Your Doubts 💡</h1>
+
+    <p>
+        Don't hesitate to ask questions!
+        <br>
+        Select your class, subject and share your doubts.
+    </p>
+
+</section>
+
+
+<!-- Main Section -->
+
+<div class="container">
+
+    <div class="doubt-card">
+
+        <h2>Ask Your Question</h2>
+
+        <p class="description">
+            We are here to help you understand difficult topics.
+        </p>
+
+
+        <form id="doubtForm">
+
+            <!-- Student Name -->
+
+            <div class="form-group">
+
+                <label for="studentName">
+                    Student Name
+                </label>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Enter your name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Class Selection -->
+
+            <div class="form-group">
+
+                <label for="classSelect">
+                    Choose Your Class
+                </label>
+
+                <select id="classSelect" required>
+
+                    <option value="">Select Class</option>
+
+                    <option value="1">Class 1</option>
+                    <option value="2">Class 2</option>
+                    <option value="3">Class 3</option>
+                    <option value="4">Class 4</option>
+                    <option value="5">Class 5</option>
+                    <option value="6">Class 6</option>
+                    <option value="7">Class 7</option>
+                    <option value="8">Class 8</option>
+                    <option value="9">Class 9</option>
+                    <option value="10">Class 10</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Subject Selection -->
+
+            <div class="form-group">
+
+                <label for="subjectSelect">
+                    Choose Your Subject
+                </label>
+
+                <select id="subjectSelect" required>
+
+                    <option value="">
+                        First select your class
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Topic -->
+
+            <div class="form-group">
+
+                <label for="topic">
+                    Topic (Optional)
+                </label>
+
+                <input
+                    type="text"
+                    id="topic"
+                    placeholder="Enter the topic name"
+                >
+
+            </div>
+
+
+            <!-- Doubt Question -->
+
+            <div class="form-group">
+
+                <label for="doubt">
+                    Describe Your Doubt
+                </label>
+
+                <textarea
+                    id="doubt"
+                    placeholder="Type your question or doubt here..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <!-- Submit -->
+
+            <button type="submit" class="submit-btn">
+                📩 Submit Doubt
+            </button>
+
+        </form>
+
+
+        <!-- Confirmation -->
+
+        <div class="success" id="successMessage">
+
+            <h3>✅ Doubt Submitted Successfully!</h3>
+
+            <p>
+                Your doubt has been entered.
+                Thank you for using StudyMap!
+            </p>
+
+        </div>
+
+        <p class="note">
+            StudyMap - Learn, Ask and Grow.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- Footer -->
+
+<footer>
+
+    <p>© 2026 StudyMap | Learn. Explore. Grow.</p>
+
+</footer>
+
+
+<!-- JavaScript -->
+
+<script>
+
+// Subject Lists
+
+const basicSubjects = [
+    "Basic Science",
+    "English",
+    "Social Science",
+    "Malayalam",
+    "Mathematics",
+    "IT",
+    "Arabic",
+    "Sanskrit",
+    "Urdu",
+    "General Knowledge (GK)"
+];
+
+const class8Subjects = [
+    "Mathematics",
+    "Malayalam 1st",
+    "Malayalam 2nd",
+    "English",
+    "Social Science",
+    "Biology",
+    "Physics",
+    "Chemistry",
+    "Arabic",
+    "Sanskrit",
+    "Urdu"
+];
+
+const class9Subjects = [
+    ...class8Subjects,
+    "History",
+    "Geography"
+];
+
+
+// Get Elements
+
+const classSelect = document.getElementById("classSelect");
+
+const subjectSelect = document.getElementById("subjectSelect");
+
+
+// Change Subjects Based on Class
+
+classSelect.addEventListener("change", function() {
+
+    const selectedClass = Number(this.value);
+
+    subjectSelect.innerHTML =
+        '<option value="">Select Subject</option>';
+
+    let subjects = [];
+
+    if (selectedClass >= 1 && selectedClass <= 7) {
+
+        subjects = basicSubjects;
+
+    }
+
+    else if (selectedClass === 8) {
+
+        subjects = class8Subjects;
+
+    }
+
+    else if (selectedClass >= 9 && selectedClass <= 10) {
+
+        subjects = class9Subjects;
+
+    }
+
+
+    subjects.forEach(function(subject) {
+
+        const option = document.createElement("option");
+
+        option.value = subject;
+
+        option.textContent = subject;
+
+        subjectSelect.appendChild(option);
+
+    });
+
+});
+
+
+// Submit Form
+
+document.getElementById("doubtForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("studentName").value;
+
+    const selectedClass =
+        classSelect.value;
+
+    const subject =
+        subjectSelect.value;
+
+    const doubt =
+        document.getElementById("doubt").value;
+
+    document.getElementById("successMessage").style.display = "block";
+
+    document.getElementById("successMessage").innerHTML = `
+
+        <h3>✅ Thank You, ${name}!</h3>
+
+        <p>
+            Your doubt for Class ${selectedClass}
+            - ${subject} has been entered successfully.
+        </p>
+
+        <p>Keep learning with StudyMap!</p>
+
+    `;
+
+    this.reset();
+
+    subjectSelect.innerHTML =
+        '<option value="">First select your class</option>';
+
+});
+
+</script>
+
+</body>
+</html>

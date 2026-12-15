@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edu Smart - Student Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    color: #304fc5;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #777;
+    font-size: 14px;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    margin: 13px 0 7px;
+    color: #333;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    background: #fff;
+}
+
+input:focus, select:focus {
+    border-color: #5268df;
+    box-shadow: 0 0 4px #5268df;
+}
+
+.row {
+    display: flex;
+    gap: 12px;
+}
+
+.row .field {
+    flex: 1;
+    min-width: 0;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: #405bd5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #293fa9;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #777;
+    font-size: 13px;
+}
+
+.footer a {
+    color: #405bd5;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media(max-width: 420px) {
+    .container {
+        padding: 22px;
+    }
+
+    .row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🎓 STUDYMAP</h1>
+        <p>Student Learning Portal</p>
+    </div>
+
+    <h2>Student signup</h2>
+    {% if error %}
+        <p style="color:red; text-align:center;">
+            {{ error }}
+        </p>
+    {% endif %}
+    <form method="POST" action="{% url 'signup' %}">
+    {% csrf_token %}
+
+    <label>Student Name</label>
+    <input type="text" name="name"
+           placeholder="Enter your full name" required>
+
+    <label>Phone Number</label>
+    <input type="text" name="phone"
+           placeholder="Enter 10 digit phone number"
+           pattern="[0-9]{10}" maxlength="10" required>
+
+    <label>Class</label>
+    <select name="student_class" required>
+        <option value="">Select Class </option>
+        <option value="1">Class 1</option>
+        <option value="2">Class 2</option>
+        <option value="3">Class 3</option>
+        <option value="4">Class 4</option>
+        <option value="5">Class 5</option>
+        <option value="6">Class 6</option>
+        <option value="7">Class 7</option>
+        <option value="8">Class 8</option>
+        <option value="9">Class 9</option>
+        <option value="10">Class 10</option>
+        
+    </select>
+
+    <label>Syllabus</label>
+    <select name="syllabus" required>
+        <option value="">Select Syllabus</option>
+        <option value="CBSE">CBSE</option>
+        <option value="State">State</option>
+    </select>
+
+    <label>Password</label>
+    <input type="password" name="password"
+           minlength="8" placeholder="Create password" required>
+
+    <label>Confirm Password</label>
+    <input type="password" name="confirm_password"
+           placeholder="Confirm password" required>
+
+    <div class="buttons">
+        <button type="submit" class="signup">SIGNUP</button>
+        <button type="reset" class="reset">RESET</button>
+    </div>
+</form>
+
+    <div class="footer">
+   <p style="text-align:center; margin-top:20px;">
+    Already have an account?
+    <a href="{% url 'login' %}">Login Here</a>
+</p>
+
+    <p style="margin-top:12px;">
+        Learn | Explore | Achieve
+    </p>
+</div>
+
+</div>
+
+</body>
+</html>

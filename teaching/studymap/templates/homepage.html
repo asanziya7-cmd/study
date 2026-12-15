@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>StudyMap.to | Learn & Achieve</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #26344a;
+        }
+
+        /* Navigation Bar */
+
+        header {
+            background: #102b50;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffb52e;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffb52e;
+        }
+
+        /* Hero Section */
+
+        .hero {
+            min-height: 430px;
+            background:
+            linear-gradient(rgba(10,30,60,.75),
+            rgba(10,30,60,.75)),
+            url("https://images.unsplash.com/photo-1434030216411-0b793f4b4173")
+            center/cover;
+
+            display: flex;
+            align-items: center;
+            padding: 60px 8%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffb52e;
+            color: #102b50;
+            padding: 13px 28px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        /* Section */
+
+        .section {
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 32px;
+            color: #102b50;
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            color: #68778b;
+            margin-bottom: 35px;
+        }
+
+        /* Cards */
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px
+                rgba(0,0,0,0.08);
+            transition: 0.3s;
+            text-align: left;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px
+                rgba(0,0,0,0.13);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 22px;
+        }
+
+        .card h3 {
+            color: #102b50;
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .card p {
+            color: #68778b;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .card a {
+            display: inline-block;
+            text-decoration: none;
+            color: #ffffff;
+            background: #1769aa;
+            padding: 10px 18px;
+            border-radius: 5px;
+        }
+
+        .card a:hover {
+            background: #102b50;
+        }
+
+        /* About Section */
+
+        .about {
+            background: #e7effa;
+            padding: 55px 8%;
+            text-align: center;
+        }
+
+        .about h2 {
+            color: #102b50;
+            margin-bottom: 18px;
+            font-size: 30px;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.8;
+            color: #52647b;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #102b50;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer p {
+            margin: 8px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 0 8px;
+                font-size: 14px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section {
+                padding: 40px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header>
+        <div class="logo">📚 StudyMap.to</div>
+
+        <nav>
+
+        <a href="{% url 'account'%}">account</a>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+
+            <h1>
+                Your Journey to Success
+                Starts Here!
+            </h1>
+
+            <p>
+                Welcome to StudyMap.to!
+                Explore study materials, practice
+                previous questions, clear your doubts
+                and prepare for exams.
+            </p>
+
+            <a href="#services" class="btn">
+                Explore Now →
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Services Section -->
+
+    <section class="section" id="services">
+
+        <h2>Explore Our Learning Resources</h2>
+
+        <p class="section-desc">
+            Everything you need to make your
+            learning journey easier and smarter.
+        </p>
+
+        <div class="cards">
+
+            <!-- Study Materials -->
+
+            <div class="card">
+
+                <img
+                src="https://images.unsplash.com/photo-1455390582262-044cdead277a"
+                alt="Study Materials">
+
+                <div class="card-content">
+
+                    <h3>📖 Study Materials</h3>
+
+                    <p>
+                        Access notes, textbooks,
+                        PDF files and learning
+                        resources for different subjects.
+                    </p>
+
+                    <a href="{% url 'materials'%}">
+                        Explore Materials
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Previous Questions -->
+
+            <div class="card">
+
+                <img
+                src="https://images.unsplash.com/photo-1513258496099-48168024aec0"
+                alt="Previous Questions">
+
+                <div class="card-content">
+
+                    <h3>📝 Previous Questions</h3>
+
+                    <p>
+                        Practice previous year
+                        question papers and improve
+                        your exam preparation.
+                    </p>
+
+                    <a href="{% url 'question'%}">
+                        View Questions
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Ask Doubts -->
+
+            <div class="card">
+
+                <img
+                src="https://images.unsplash.com/photo-1529390079861-591de354faf5"
+                alt="Ask Doubts">
+
+                <div class="card-content">
+
+                    <h3>💡 Ask Doubts</h3>
+
+                    <p>
+                        Have questions?
+                        Ask your doubts and get
+                        help with difficult topics.
+                    </p>
+
+                    <a href="{% url 'ask'%}"> 
+                        Ask Now
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Exams -->
+
+            <div class="card">
+
+                <img
+                src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173"
+                alt="Online Exams">
+
+                <div class="card-content">
+
+                    <h3>🎯 Exams</h3>
+
+                    <p>
+                        Take online practice tests,
+                        attend mock exams and
+                        evaluate your knowledge.
+                    </p>
+
+                    <a href="{% url 'exam'%}">exam</a> 
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+
+    <section class="about" id="about">
+
+        <h2>About StudyMap.to</h2>
+
+        <p>
+            StudyMap.to is a student-friendly
+            educational platform designed to make
+            learning simple, accessible and effective.
+            Our goal is to provide study materials,
+            previous question papers, doubt-solving
+            support and exam preparation resources
+            in one place.
+            Learn smarter, dream bigger and achieve more!
+        </p>
+
+    </section>
+
+    <!-- Account Section -->
+
+    <section class="section" id="account">
+
+        <h2>Your Learning Journey Starts Here</h2>
+
+        <p class="section-desc">
+            Join StudyMap.to and make your
+            learning experience better.
+        </p>
+
+        
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h3>📚 StudyMap.to</h3>
+
+        <p>Study Smart. Dream Big. Achieve More!</p>
+
+        <p>
+            © 2026 StudyMap.to |
+            All Rights Reserved
+        </p>
+
+    </footer>
+
+</body>
+</html>

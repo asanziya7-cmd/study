@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyMap - Study Materials</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef6ff;
+            color: #26354a;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #d5e4f5;
+        }
+
+        header h2 {
+            color: #2478b9;
+            font-size: 26px;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #2478b9;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 55px 15px;
+            background: linear-gradient(120deg, #b9ddff, #e8f5ff);
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            color: #155b91;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #40566b;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .container h2 {
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin: 12px 0 30px;
+            color: #718096;
+        }
+
+        /* Class Cards */
+         .class-grid {
+             display: grid;
+             grid-template-columns: repeat(3, 1fr);
+             gap: 22px;
+              align-items: start;
+}
+
+        .class-card {
+            align-self: start;
+            height: fit-content;
+}
+
+        .class-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px #d8e6f5;
+            transition: 0.3s;
+        }
+
+        .class-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px #b9d5ef;
+        }
+
+        .class-card summary {
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .class-card summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .class-card summary span {
+            font-size: 32px;
+        }
+
+        .class-card h3 {
+            color: #2478b9;
+            margin: 12px 0;
+            font-size: 23px;
+        }
+
+        .class-card summary p {
+            color: #718096;
+            margin-bottom: 15px;
+        }
+
+        .view {
+            color: #2478b9;
+            font-weight: bold;
+        }
+
+        /* Subjects */
+        .subjects {
+            margin-top: 20px;
+            border-top: 1px solid #dce8f5;
+            padding-top: 15px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .subjects a {
+            text-decoration: none;
+            background: #edf6ff;
+            color: #236b9f;
+            padding: 12px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .subjects a:hover {
+            background: #2478b9;
+            color: white;
+            padding-left: 18px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: white;
+            color: #718096;
+            margin-top: 50px;
+        }
+
+        /* Responsive Design */
+        @media(max-width: 700px) {
+            .class-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 450px) {
+            .class-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h2>📚 StudyMap</h2>
+        <a href="/">Home</a>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <h1>Explore Study Materials</h1>
+
+        <p>
+            Select your class and access notes,
+            textbooks and learning resources.
+        </p>
+
+    </section>
+
+
+    <!-- Class Selection -->
+    <div class="container">
+
+        <h2>Choose Your Class</h2>
+
+        <p class="subtitle">
+            Select your class to explore available subjects.
+        </p>
+
+
+        <div class="class-grid">
+
+            {% for i in "1234567890" %}
+
+            <details class="class-card">
+
+                <summary>
+
+                    <span>📖</span>
+
+                    <h3>Class {{ forloop.counter }}</h3>
+
+                    <p>
+                        Explore notes, textbooks
+                        and learning resources.
+                    </p>
+
+                    <div class="view">
+                        View Subjects ↓
+                    </div>
+
+                </summary>
+
+
+                <div class="subjects">
+
+
+                    <!-- Class 1 to 7 -->
+                    {% if forloop.counter <= 7 %}
+
+                    <a href="#">Basic Science</a>
+                    <a href="#">English</a>
+                    <a href="#">Social Science</a>
+                    <a href="#">Malayalam</a>
+                    <a href="#">Mathematics</a>
+                    <a href="#">IT</a>
+                    <a href="#">Arabic</a>
+                    <a href="#">Sanskrit</a>
+                    <a href="#">Urdu</a>
+                    <a href="#">General Knowledge (GK)</a>
+
+
+                    <!-- Class 8 -->
+                    {% elif forloop.counter == 8 %}
+
+                    <a href="#">Mathematics</a>
+                    <a href="#">Malayalam 1st</a>
+                    <a href="#">Malayalam 2nd</a>
+                    <a href="#">English</a>
+                    <a href="#">Social Science</a>
+                    <a href="#">Biology</a>
+                    <a href="#">Physics</a>
+                    <a href="#">Chemistry</a>
+                    <a href="#">Arabic</a>
+                    <a href="#">Sanskrit</a>
+                    <a href="#">Urdu</a>
+
+
+                    <!-- Class 9 and 10 -->
+                    {% else %}
+
+                    <a href="#">Mathematics</a>
+                    <a href="#">Malayalam 1st</a>
+                    <a href="#">Malayalam 2nd</a>
+                    <a href="#">English</a>
+                    <a href="#">Social Science</a>
+                    <a href="#">Biology</a>
+                    <a href="#">Physics</a>
+                    <a href="#">Chemistry</a>
+                    <a href="#">Arabic</a>
+                    <a href="#">Sanskrit</a>
+                    <a href="#">Urdu</a>
+                    <a href="#">History</a>
+                    <a href="#">Geography</a>
+
+                    {% endif %}
+
+                </div>
+
+            </details>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 StudyMap |
+            Learn. Explore. Grow.
+        </p>
+
+    </footer>
+
+</body>
+</html>

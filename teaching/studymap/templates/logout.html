@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StudyMap - Logout</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logout-container {
+            background: white;
+            width: 380px;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .logout-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #777;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .logout-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .logout-btn:hover {
+            background: #5365d6;
+        }
+
+        .cancel-btn {
+            display: block;
+            background: #eee;
+            color: #333;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .cancel-btn:hover {
+            background: #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="logout-container">
+
+        <div class="logout-icon">👋</div>
+
+        <h2>Logout</h2>
+
+        <p>
+            Are you sure you want to logout
+            from your StudyMap account?
+        </p>
+
+        <button class="logout-btn" onclick="logout()">
+            Yes, Logout
+        </button>
+
+        <a href="account.html" class="cancel-btn">
+            Cancel
+        </a>
+
+    </div>
+
+    <script>
+        function logout() {
+
+            // Clear login session
+            fetch("/logout/", {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": getCookie("csrftoken")
+                }
+            }).then(() => {
+                window.location.href = "/login/";
+            }).catch(() => {
+                alert("Logout failed. Please try again.");
+            });
+        }
+
+        function getCookie(name) {
+            let value = null;
+
+            if (document.cookie) {
+                document.cookie.split(";").forEach(cookie => {
+                    cookie = cookie.trim();
+
+                    if (cookie.startsWith(name + "=")) {
+                        value = decodeURIComponent(
+                            cookie.substring(name.length + 1)
+                        );
+                    }
+                });
+            }
+
+            return value;
+        }
+    </script>
+
+</body>
+</html>

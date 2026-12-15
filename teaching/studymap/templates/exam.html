@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMap - Online Exams</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f5ff;
+    color: #293750;
+}
+
+/* Header */
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 12px #dce5f5;
+}
+
+header h2 {
+    color: #2879b9;
+    font-size: 26px;
+}
+
+header a {
+    text-decoration: none;
+    color: #2879b9;
+    font-weight: bold;
+}
+
+/* Hero */
+
+.hero {
+    text-align: center;
+    padding: 45px 15px;
+    background: linear-gradient(120deg, #bfdcff, #e5eaff);
+}
+
+.hero h1 {
+    color: #304d91;
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #586984;
+    line-height: 1.6;
+}
+
+/* Main */
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.exam-card {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 5px 22px #d7e3f5;
+}
+
+.exam-card h2 {
+    color: #345b9c;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #8290a4;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+/* Form */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    color: #344e76;
+    margin-bottom: 10px;
+}
+
+select, input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cfdbef;
+    border-radius: 9px;
+    background: #f9fbff;
+    font-size: 15px;
+    outline: none;
+}
+
+select:focus, input:focus {
+    border-color: #398bd0;
+}
+
+/* Instructions */
+
+.instructions {
+    background: #eff6ff;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 25px 0;
+}
+
+.instructions h3 {
+    color: #345b9c;
+    margin-bottom: 12px;
+}
+
+.instructions p {
+    color: #687b96;
+    margin: 9px 0;
+    font-size: 14px;
+}
+
+/* Buttons */
+
+.btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(120deg, #398bd0, #6555b5);
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #304d91;
+    transform: translateY(-2px);
+}
+
+/* Exam Interface */
+
+#examSection {
+    display: none;
+    background: white;
+    padding: 30px;
+    margin-top: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #d7e3f5;
+}
+
+.exam-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #ddd;
+}
+
+.timer {
+    color: #d34b4b;
+    font-weight: bold;
+    font-size: 19px;
+}
+
+.question {
+    font-size: 19px;
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+.option {
+    display: block;
+    background: #f1f5ff;
+    padding: 15px;
+    border-radius: 9px;
+    margin: 12px 0;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #dceaff;
+}
+
+.option input {
+    width: auto;
+    margin-right: 10px;
+}
+
+.exam-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.exam-buttons button {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #398bd0;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.exam-buttons button:hover {
+    background: #304d91;
+}
+
+#result {
+    display: none;
+    text-align: center;
+    padding: 30px;
+    background: #e8f8ee;
+    border-radius: 12px;
+    margin-top: 20px;
+    color: #247449;
+}
+
+#notice {
+    display: none;
+    background: #fff4df;
+    color: #8b6420;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 10px;
+    line-height: 1.6;
+}
+
+footer {
+    background: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    color: #8290a4;
+}
+
+@media(max-width: 550px) {
+    .exam-card {
+        padding: 22px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+
+<header>
+    <h2>🎯 StudyMap</h2>
+    <a href="/homepage/">Home</a>
+</header>
+
+<!-- Hero -->
+
+<section class="hero">
+    <h1>Online Examination</h1>
+    <p>
+        Test your knowledge, practice questions
+        and improve your exam performance.
+    </p>
+</section>
+
+<!-- Exam Setup -->
+
+<div class="container">
+
+<div class="exam-card" id="setupSection">
+
+    <h2>📝 Start Your Exam</h2>
+
+    <p class="subtitle">
+        Select your class, subject and exam type
+        to begin your examination.
+    </p>
+
+    <div class="form-group">
+        <label>Choose Class</label>
+
+        <select id="classSelect" required>
+            <option value="">Select Class</option>
+            <option value="1">Class 1</option>
+            <option value="2">Class 2</option>
+            <option value="3">Class 3</option>
+            <option value="4">Class 4</option>
+            <option value="5">Class 5</option>
+            <option value="6">Class 6</option>
+            <option value="7">Class 7</option>
+            <option value="8">Class 8</option>
+            <option value="9">Class 9</option>
+            <option value="10">Class 10</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Choose Subject</label>
+
+        <select id="subjectSelect" required>
+            <option value="">First select your class</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Exam Type</label>
+
+        <select id="examType">
+            <option value="">Select Exam Type</option>
+            <option>Practice Test</option>
+            <option>Mock Examination</option>
+            <option>Online Test</option>
+            <option>Revision Test</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Exam Duration</label>
+
+        <select id="duration">
+            <option value="10">10 Minutes</option>
+            <option value="20">20 Minutes</option>
+            <option value="30">30 Minutes</option>
+            <option value="60">60 Minutes</option>
+        </select>
+    </div>
+
+    <div class="instructions">
+
+        <h3>📌 Exam Instructions</h3>
+
+        <p>✔️ Select your class and subject.</p>
+        <p>✔️ Choose your examination type.</p>
+        <p>✔️ Read every question carefully.</p>
+        <p>✔️ Select the correct answer.</p>
+        <p>✔️ Submit your exam to view your result.</p>
+
+    </div>
+
+    <button class="btn" onclick="startExam()">
+        🚀 Start Exam
+    </button>
+
+    <div id="notice"></div>
+
+</div>
+
+
+<!-- Exam Interface -->
+
+<div id="examSection">
+
+    <div class="exam-top">
+
+        <div>
+            <h3 id="examHeading">Online Exam</h3>
+            <p id="examDetails"></p>
+        </div>
+
+        <div class="timer">
+            ⏱️ <span id="time">10:00</span>
+        </div>
+
+    </div>
+
+    <p id="questionCount"></p>
+
+    <div class="question" id="questionText"></div>
+
+    <div id="options"></div>
+
+    <div class="exam-buttons">
+
+        <button onclick="previousQuestion()">
+            Previous
+        </button>
+
+        <button onclick="nextQuestion()">
+            Next
+        </button>
+
+        <button onclick="submitExam()">
+            Submit Exam
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- Result -->
+
+<div id="result">
+
+    <h2>🎉 Exam Completed!</h2>
+
+    <h3 id="score"></h3>
+
+    <p id="resultText"></p>
+
+    <br>
+
+    <button class="btn" onclick="location.reload()">
+        Try Another Exam
+    </button>
+
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 StudyMap | Learn. Practice. Succeed.</p>
+</footer>
+
+
+<script>
+
+// Subjects
+
+const basicSubjects = [
+    "Basic Science",
+    "English",
+    "Social Science",
+    "Malayalam",
+    "Mathematics",
+    "IT",
+    "Arabic",
+    "Sanskrit",
+    "Urdu",
+    "General Knowledge"
+];
+
+const class8Subjects = [
+    "Mathematics",
+    "Malayalam 1st",
+    "Malayalam 2nd",
+    "English",
+    "Social Science",
+    "Biology",
+    "Physics",
+    "Chemistry",
+    "Arabic",
+    "Sanskrit",
+    "Urdu"
+];
+
+const class9Subjects = [
+    ...class8Subjects,
+    "History",
+    "Geography"
+];
+
+
+// Class selection
+
+const classSelect = document.getElementById("classSelect");
+const subjectSelect = document.getElementById("subjectSelect");
+
+classSelect.addEventListener("change", function() {
+
+    const selectedClass = Number(this.value);
+
+    subjectSelect.innerHTML =
+        '<option value="">Select Subject</option>';
+
+    let subjects = [];
+
+    if (selectedClass >= 1 && selectedClass <= 7) {
+        subjects = basicSubjects;
+    }
+    else if (selectedClass === 8) {
+        subjects = class8Subjects;
+    }
+    else if (selectedClass >= 9 && selectedClass <= 10) {
+        subjects = class9Subjects;
+    }
+
+    subjects.forEach(subject => {
+
+        const option = document.createElement("option");
+
+        option.value = subject;
+        option.textContent = subject;
+
+        subjectSelect.appendChild(option);
+
+    });
+
+});
+
+
+// Demo question bank
+// Add actual class-wise questions here later.
+
+const questions = [
+    {
+        question: "What is 5 + 5?",
+        options: ["8", "10", "15", "20"],
+        answer: 1
+    },
+    {
+        question: "Which language is used to create web pages?",
+        options: ["HTML", "Python", "C", "Java"],
+        answer: 0
+    },
+    {
+        question: "Which planet is known as the Red Planet?",
+        options: ["Earth", "Venus", "Mars", "Jupiter"],
+        answer: 2
+    },
+    {
+        question: "How many days are there in a week?",
+        options: ["5", "6", "7", "8"],
+        answer: 2
+    },
+    {
+        question: "Which is the largest ocean?",
+        options: ["Indian", "Pacific", "Atlantic", "Arctic"],
+        answer: 1
+    }
+];
+
+let currentQuestion = 0;
+let answers = {};
+let seconds = 600;
+let timerInterval;
+
+
+// Start Exam
+
+function startExam() {
+
+    const selectedClass = classSelect.value;
+    const subject = subjectSelect.value;
+    const type = document.getElementById("examType").value;
+    const duration = document.getElementById("duration").value;
+
+    const notice = document.getElementById("notice");
+
+    if (!selectedClass || !subject || !type) {
+
+        notice.style.display = "block";
+        notice.textContent =
+            "Please select Class, Subject and Exam Type.";
+
+        return;
+    }
+
+    notice.style.display = "none";
+
+    document.getElementById("setupSection").style.display = "none";
+
+    document.getElementById("examSection").style.display = "block";
+
+    document.getElementById("examHeading").textContent = type;
+
+    document.getElementById("examDetails").textContent =
+        "Class " + selectedClass + " | " + subject;
+
+    currentQuestion = 0;
+    answers = {};
+
+    seconds = Number(duration) * 60;
+
+    showQuestion();
+
+    updateTimer();
+
+    timerInterval = setInterval(function() {
+
+        seconds--;
+
+        updateTimer();
+
+        if (seconds <= 0) {
+            submitExam();
+        }
+
+    }, 1000);
+
+}
+
+
+// Display Question
+
+function showQuestion() {
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("questionCount").textContent =
+        "Question " + (currentQuestion + 1) +
+        " of " + questions.length;
+
+    document.getElementById("questionText").textContent =
+        q.question;
+
+    const optionsDiv = document.getElementById("options");
+
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach(function(option, index) {
+
+        const label = document.createElement("label");
+
+        label.className = "option";
+
+        label.innerHTML = `
+            <input type="radio" name="answer"
+            value="${index}"
+            ${answers[currentQuestion] === index ? "checked" : ""}>
+            ${option}
+        `;
+
+        label.querySelector("input").addEventListener("change", function() {
+            answers[currentQuestion] = index;
+        });
+
+        optionsDiv.appendChild(label);
+
+    });
+
+}
+
+
+// Next Question
+
+function nextQuestion() {
+
+    if (currentQuestion < questions.length - 1) {
+
+        currentQuestion++;
+
+        showQuestion();
+
+    }
+
+}
+
+
+// Previous Question
+
+function previousQuestion() {
+
+    if (currentQuestion > 0) {
+
+        currentQuestion--;
+
+        showQuestion();
+
+    }
+
+}
+
+
+// Timer
+
+function updateTimer() {
+
+    const minutes = Math.floor(seconds / 60);
+
+    const remainingSeconds = seconds % 60;
+
+    document.getElementById("time").textContent =
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(remainingSeconds).padStart(2, "0");
+
+}
+
+
+// Submit Exam
+
+function submitExam() {
+
+    if (document.getElementById("examSection").style.display === "none") {
+        return;
+    }
+
+    clearInterval(timerInterval);
+
+    let score = 0;
+
+    questions.forEach(function(q, index) {
+
+        if (answers[index] === q.answer) {
+            score++;
+        }
+
+    });
+
+    document.getElementById("examSection").style.display = "none";
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("score").textContent =
+        "Your Score: " + score + " / " + questions.length;
+
+    document.getElementById("resultText").textContent =
+        "You answered " + score +
+        " questions correctly. Keep practicing!";
+
+}
+
+</script>
+
+</body>
+</html>

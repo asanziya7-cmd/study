@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>StudyMap - Previous Questions</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f4ff;
+    color: #29334d;
+}
+
+/* Header */
+
+header {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px #dce1f5;
+}
+
+header h2 {
+    color: #5546a5;
+    font-size: 26px;
+}
+
+header a {
+    text-decoration: none;
+    color: #5546a5;
+    font-weight: bold;
+}
+
+/* Hero */
+
+.hero {
+    text-align: center;
+    padding: 55px 15px;
+    background: linear-gradient(120deg, #bdb8ff, #dcecff);
+}
+
+.hero h1 {
+    color: #39327e;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #555879;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* Container */
+
+.container {
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.container h2 {
+    text-align: center;
+    font-size: 28px;
+    color: #39327e;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777b96;
+    margin: 12px 0 30px;
+}
+
+/* Class Cards */
+
+.class-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.class-card {
+    align-self: start;
+    height: fit-content;
+}
+
+.class-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 5px 18px #dce1f5;
+    transition: 0.3s;
+}
+
+.class-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 22px #c8c8ec;
+}
+
+.class-icon {
+    font-size: 35px;
+}
+
+.class-card h3 {
+    color: #5546a5;
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.class-card p {
+    color: #777b96;
+    margin-bottom: 17px;
+}
+
+.select-btn {
+    border: none;
+    background: #5546a5;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.select-btn:hover {
+    background: #39327e;
+}
+
+/* Subject Section */
+
+.subject-area {
+    display: none;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #e1e3f3;
+}
+
+.subject-area h4 {
+    color: #39327e;
+    margin-bottom: 13px;
+}
+
+.subject-btn {
+    width: 100%;
+    border: none;
+    background: #f0efff;
+    color: #49418f;
+    padding: 13px;
+    border-radius: 9px;
+    margin-bottom: 9px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.subject-btn:hover {
+    background: #dcd8ff;
+}
+
+/* Question Types */
+
+.question-area {
+    display: none;
+    background: #f7f8ff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 8px;
+}
+
+.question-area h4 {
+    margin-bottom: 12px;
+    color: #39327e;
+}
+
+.question-type {
+    display: block;
+    text-decoration: none;
+    background: white;
+    color: #5546a5;
+    padding: 12px;
+    margin-bottom: 9px;
+    border-radius: 8px;
+    border: 1px solid #e4e1ff;
+    cursor: pointer;
+    font-size: 14px;
+    width: 100%;
+    text-align: left;
+}
+
+.question-type:hover {
+    background: #5546a5;
+    color: white;
+}
+
+/* Message */
+
+.message {
+    display: none;
+    background: #e9f5ff;
+    color: #245b85;
+    padding: 13px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: white;
+    color: #777b96;
+    margin-top: 50px;
+}
+
+/* Responsive */
+
+@media(max-width: 750px) {
+    .class-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 480px) {
+    .class-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+
+<header>
+    <h2>📝 StudyMap</h2>
+    <a href="/homepage/">Home</a>
+</header>
+
+
+<!-- Hero Section -->
+
+<section class="hero">
+
+    <h1>Previous Year Questions</h1>
+
+    <p>
+        Choose your class and subject to practice questions.
+        <br>
+        Prepare for exams and improve your knowledge.
+    </p>
+
+</section>
+
+
+<!-- Main Section -->
+
+<div class="container">
+
+    <h2>Choose Your Class</h2>
+
+    <p class="subtitle">
+        Select your class to explore subject-wise questions.
+    </p>
+
+    <div class="class-grid" id="classGrid"></div>
+
+</div>
+
+
+<!-- Footer -->
+
+<footer>
+    <p>© 2026 StudyMap | Learn. Practice. Succeed.</p>
+</footer>
+
+
+<!-- JavaScript -->
+
+<script>
+
+// Subjects for each class
+
+const basicSubjects = [
+    "Basic Science",
+    "English",
+    "Social Science",
+    "Malayalam",
+    "Mathematics",
+    "IT",
+    "Arabic",
+    "Sanskrit",
+    "Urdu",
+    "General Knowledge (GK)"
+];
+
+const class8Subjects = [
+    "Mathematics",
+    "Malayalam 1st",
+    "Malayalam 2nd",
+    "English",
+    "Social Science",
+    "Biology",
+    "Physics",
+    "Chemistry",
+    "Arabic",
+    "Sanskrit",
+    "Urdu"
+];
+
+const class9Subjects = [
+    "Mathematics",
+    "Malayalam 1st",
+    "Malayalam 2nd",
+    "English",
+    "Social Science",
+    "Biology",
+    "Physics",
+    "Chemistry",
+    "Arabic",
+    "Sanskrit",
+    "Urdu",
+    "History",
+    "Geography"
+];
+
+
+// Question types
+
+const questionTypes = [
+    "Practice Questions",
+    "Previous Year Questions",
+    "Mock Test"
+];
+
+
+// Generate Class Cards
+
+const classGrid = document.getElementById("classGrid");
+
+for (let i = 1; i <= 10; i++) {
+
+    let card = document.createElement("div");
+
+    card.className = "class-card";
+
+    card.innerHTML = `
+        <span class="class-icon">📚</span>
+
+        <h3>Class ${i}</h3>
+
+        <p>
+            Select your subject and start
+            practicing questions.
+        </p>
+
+        <button class="select-btn">
+            Choose Subjects ↓
+        </button>
+
+        <div class="subject-area">
+
+            <h4>📖 Available Subjects</h4>
+
+            <div class="subject-list"></div>
+
+        </div>
+    `;
+
+    classGrid.appendChild(card);
+
+
+    // Select subjects based on class
+
+    let subjects;
+
+    if (i <= 7) {
+        subjects = basicSubjects;
+    }
+
+    else if (i === 8) {
+        subjects = class8Subjects;
+    }
+
+    else {
+        subjects = class9Subjects;
+    }
+
+
+    const selectBtn = card.querySelector(".select-btn");
+
+    const subjectArea = card.querySelector(".subject-area");
+
+    const subjectList = card.querySelector(".subject-list");
+
+
+    // Show subjects
+
+    selectBtn.addEventListener("click", function() {
+
+        const isVisible = subjectArea.style.display === "block";
+
+        subjectArea.style.display = isVisible ? "none" : "block";
+
+        selectBtn.textContent = isVisible
+            ? "Choose Subjects ↓"
+            : "Hide Subjects ↑";
+
+    });
+
+
+    // Generate Subject Buttons
+
+    subjects.forEach(function(subject) {
+
+        const subjectBox = document.createElement("div");
+
+        subjectBox.innerHTML = `
+
+            <button class="subject-btn">
+                📘 ${subject} <span style="float:right">+</span>
+            </button>
+
+            <div class="question-area">
+
+                <h4>${subject} Questions</h4>
+
+                ${questionTypes.map(type => `
+                    <button class="question-type">
+                        ➜ ${type}
+                    </button>
+                `).join("")}
+
+                <div class="message">
+                    Question section selected!
+                    Actual questions will be added soon.
+                </div>
+
+            </div>
+
+        `;
+
+        subjectList.appendChild(subjectBox);
+
+
+        // Subject Click
+
+        const subjectBtn = subjectBox.querySelector(".subject-btn");
+
+        const questionArea = subjectBox.querySelector(".question-area");
+
+        subjectBtn.addEventListener("click", function() {
+
+            const isVisible = questionArea.style.display === "block";
+
+            questionArea.style.display = isVisible ? "none" : "block";
+
+        });
+
+
+        // Question Type Click
+
+        const typeButtons = subjectBox.querySelectorAll(".question-type");
+
+        const message = subjectBox.querySelector(".message");
+
+        typeButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                message.style.display = "block";
+
+                message.textContent =
+                    button.textContent.trim() +
+                    " selected for Class " + i +
+                    " - " + subject +
+                    ". Actual questions will be connected soon.";
+
+            });
+
+        });
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

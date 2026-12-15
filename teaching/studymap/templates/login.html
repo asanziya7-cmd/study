@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StudyMap - Student login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(
+                135deg, #667eea, #764ba2
+            );
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        select {
+             width: 100%;
+             padding: 12px;
+             margin-top: 7px;
+             border: 1px solid #ccc;
+             border-radius: 6px;
+             font-size: 14px;
+             background-color: white;
+             cursor: pointer;
+         }
+
+        .container {
+            background: white;
+            width: 420px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 36px;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin-top: 13px;
+            color: #333;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #667eea;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .signup {
+            background: #667eea;
+            color: white;
+        }
+
+        .signup:hover {
+            background: #4c5fd5;
+        }
+
+        .reset {
+            background: #ddd;
+            color: #333;
+        }
+
+        .reset:hover {
+            background: #bbb;
+        }
+
+        .footer {
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        @media(max-width: 480px) {
+            .container {
+                width: 100%;
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="logo">StudyMap</h1>
+
+    <h2>Student login</h2>
+
+    <p class="subtitle">
+        Your Learning Journey Starts Here
+    </p>
+    {% if error %}
+        <p style="color:red; text-align:center;">
+            {{ error }}
+        </p>
+    {% endif %}
+<form method="POST" action="{% url 'login' %}">
+    {% csrf_token %}
+
+    <label>Phone Number</label>
+    <input type="text" name="phone"
+           placeholder="Enter registered phone number"
+           required>
+
+    <label>Password</label>
+    <input type="password" name="password"
+           placeholder="Enter your password"
+           required>
+
+    <button type="submit">LOGIN</button>
+</form>
+
+<p style="text-align:center; margin-top:20px;">
+    New Student?
+    <a href="{% url 'signup' %}">Register Here</a>
+</p>
+
+    <div class="footer">
+        © 2026 StudyMap | All Rights Reserved
+    </div>
+
+</div>
+
+<script>
+
+function validateForm() {
+
+    let name = document.getElementById("name").value.trim();
+    let phone = document.getElementById("phone").value;
+    let studentClass = document.getElementById("class").value;
+    let syllabus = document.getElementById("syllabus").value;
+
+    let password = document.getElementById("password").value;
+    let confirm = document.getElementById("confirm").value;
+
+    let otp = document.getElementById("otp").value;
+
+    // Password validation
+    if (password !== confirm) {
+        alert("Password does not match!");
+        return false;
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("Enter valid 10 digit phone number!");
+        return false;
+    }
+
+    if (!/^[0-9]{6}$/.test(otp)) {
+        alert("Enter valid 6 digit OTP!");
+        return false;
+    }
+
+    // Student details
+    let student = {
+        name: name,
+        phone: phone,
+        class: studentClass,
+        syllabus: syllabus
+    };
+
+    // Save student details
+    localStorage.setItem(
+        "studentData",
+        JSON.stringify(student)
+    );
+
+    alert("Successfully Registered in StudyMap!");
+
+    // Go to account page
+    window.location.href = "account.html";
+
+    return false;
+}
+
+</script>
+</body>
+</html>
